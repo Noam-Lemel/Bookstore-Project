@@ -1,0 +1,12 @@
+<h1>{{book!.title}}</h1>
+ @if(book!.imageUrl){<img [src]="book!.imageUrl" [alt]="`image of ${book!.title}`"/>}
+<h3>{{book!.author}}</h3>
+<br/>
+<h4>{{book!.price}}</h4>
+<button type="button" (click)="handleAddToCart()">add to cart</button>
+<div class="link-container">
+    <a routerLink="/books">Continue Shoping</a>
+    <br/>
+    <a routerLink="/cart">To Cart</a>
+</div>
+

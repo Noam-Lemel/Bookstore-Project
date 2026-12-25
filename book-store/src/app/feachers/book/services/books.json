@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "price": 91,
+    "imageUrl": "https://covers.openlibrary.org/b/id/12645114-M.jpg?default=false"
+  },
+  {
+    "id": 2,
+    "title": "1984",
+    "author": "George Orwell",
+    "price": 61,
+    "imageUrl": "https://covers.openlibrary.org/b/id/15286255-M.jpg?default=false"
+  },
+  {
+    "id": 3,
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "price": 66,
+    "imageUrl": "https://covers.openlibrary.org/b/id/13028546-M.jpg?default=false"
+  },
+  {
+    "id": 4,
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "price": 65,
+    "imageUrl": "https://covers.openlibrary.org/b/id/15162569-M.jpg?default=false"
+  },
+  {
+    "id": 5,
+    "title": "The Catcher in the Rye",
+    "author": "J. D. Salinger",
+    "price": 84,
+    "imageUrl": "https://covers.openlibrary.org/b/id/15172531-M.jpg?default=false"
+  },
+  {
+    "id": 6,
+    "title": "Lord of the Flies",
+    "author": "William Golding",
+    "price": 76,
+    "imageUrl": "https://covers.openlibrary.org/b/id/100543-M.jpg?default=false"
+  },
+  {
+    "id": 7,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "price": 84,
+    "imageUrl": "https://covers.openlibrary.org/b/id/14623994-M.jpg?default=false"
+  },
+  {
+    "id": 8,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "price": 90,
+    "imageUrl": "https://covers.openlibrary.org/b/id/15166231-M.jpg?default=false"
+  },
+  {
+    "id": 9,
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "price": 92,
+    "imageUrl": "https://covers.openlibrary.org/b/id/12455001-M.jpg?default=false"
+  },
+  {
+    "id": 10,
+    "title": "Harry Potter and the Sorcerer's Stone",
+    "author": "J. K. Rowling",
+    "price": 96,
+    "imageUrl": "https://covers.openlibrary.org/b/id/14656855-M.jpg?default=false"
+  },
+  {
+    "id": 11,
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "price": 67,
+    "imageUrl": "https://covers.openlibrary.org/b/id/15271736-M.jpg?default=false"
+  },
+  {
+    "id": 12,
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupéry",
+    "price": 80,
+    "imageUrl": "https://covers.openlibrary.org/b/id/115508-M.jpg?default=false"
+  },
+  {
+    "id": 13,
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "price": 70,
+    "imageUrl": "https://covers.openlibrary.org/b/id/8493695-M.jpg?default=false"
+  },
+  {
+    "id": 14,
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "price": 73,
+    "imageUrl": "https://covers.openlibrary.org/b/id/10541361-M.jpg?default=false"
+  },
+  {
+    "id": 15,
+    "title": "Wuthering Heights",
+    "author": "Emily Brontë",
+    "price": 74,
+    "imageUrl": "https://covers.openlibrary.org/b/id/109038-M.jpg?default=false"
+  },
+  {
+    "id": 16,
+    "title": "The Da Vinci Code",
+    "author": "Dan Brown",
+    "price": 70,
+    "imageUrl": "https://covers.openlibrary.org/b/id/6301424-M.jpg?default=false"
+  },
+  {
+    "id": 17,
+    "title": "The Kite Runner",
+    "author": "Khaled Hosseini",
+    "price": 92,
+    "imageUrl": "https://covers.openlibrary.org/b/id/12728870-M.jpg?default=false"
+  },
+  {
+    "id": 18,
+    "title": "The Shining",
+    "author": "Stephen King",
+    "price": 95,
+    "imageUrl": "https://covers.openlibrary.org/b/id/14654468-M.jpg?default=false"
+  },
+  {
+    "id": 19,
+    "title": "The Book Thief",
+    "author": "Markus Zusak",
+    "price": 92,
+    "imageUrl": "https://covers.openlibrary.org/b/id/11478077-M.jpg?default=false"
+  },
+  {
+    "id": 20,
+    "title": "Matilda",
+    "author": "Roald Dahl",
+    "price": 63,
+    "imageUrl": "https://covers.openlibrary.org/b/id/8745182-M.jpg?default=false"
+  }
+]

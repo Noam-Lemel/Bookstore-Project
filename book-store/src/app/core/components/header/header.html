@@ -1,0 +1,10 @@
+<div class="link-container">
+    <a routerLink="/books">All Books</a>
+    <br/>
+    <a routerLink="/cart">To Cart</a>
+</div>
+<div class="users-container">
+    <div>Hello {{user?(user.username):'guest'}}!</div>
+    @if(!user){ <a routerLink="/auth/login">login</a>}
+    @else{<button type="button" (click)="logout()">logout</button>}
+</div>
