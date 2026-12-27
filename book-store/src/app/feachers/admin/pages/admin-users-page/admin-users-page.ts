@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { User } from '../../../auth/models/user.model';
+import { Subscription } from 'rxjs';
+import { AuthService } from '../../../auth/services/auth-service';
 
 @Component({
   selector: 'app-admin-users-page',
@@ -6,4 +9,20 @@ import { Component } from '@angular/core';
   templateUrl: './admin-users-page.html',
   styleUrl: './admin-users-page.scss',
 })
-export class AdminUsersPage {}
+export class AdminUsersPage implements OnInit,OnDestroy{
+  users:User[]=[];
+  usersSub=new Subscription();
+
+  constructor(private authService:AuthService){}
+  ngOnInit(): void {
+    this.usersSub=this.authService.users.subscribe(users=>{
+      this.users=users.filter(user=>user.role!=='admin');
+    })
+  }
+  ngOnDestroy(): void {
+    this.usersSub.unsubscribe();
+  }
+  saveDiscount(userId:number,discount:string){
+    this.authService.saveUserDiscount(userId,Number(discount));
+  }
+}

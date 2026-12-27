@@ -16,7 +16,7 @@ export class AuthService {
     const usersStorage=JSON.parse(sessionStorage.getItem('users')!);
     if(usersStorage) this._users.next(usersStorage);
     this._users.subscribe(users=>sessionStorage.setItem('users',JSON.stringify(users)));
-    
+
     const currentUserStorage=JSON.parse(sessionStorage.getItem('currentUser')!);
     if(currentUserStorage) this._currentUser.next(currentUserStorage);
     this._currentUser.subscribe(user=>sessionStorage.setItem('currentUser',JSON.stringify(user)));
@@ -52,5 +52,12 @@ export class AuthService {
   deleteUser(id:number){
     const usersValue:User[]=this._users.getValue();
     this._users.next(usersValue.filter(user=>user.id!==id));
+  }
+  saveUserDiscount(userId:number,discount:number){
+     const usersValue:User[]=this._users.getValue();
+     this._users.next(usersValue.map((user:User)=>{
+      if(user.id===userId) return {...user,discount:discount};
+      return user;
+     }));
   }
 }

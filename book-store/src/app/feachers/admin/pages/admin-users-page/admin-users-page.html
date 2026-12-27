@@ -1,1 +1,11 @@
-<p>admin-users-page works!</p>
+<h2>User Management</h2>
+@for(user of users; track user.id){
+    <div class="detailes-container">
+        <div>{{$index+1}}</div>
+        <div>Full name:{{user.fullname}}; Username:{{user.username}};</div>
+            <label>Discount:
+            <input #discountInput type="number" [value]="user.discount"/>
+            </label>
+        <button type="button" (click)="saveDiscount(user.id,discountInput.value)">Save</button>
+    </div>
+}

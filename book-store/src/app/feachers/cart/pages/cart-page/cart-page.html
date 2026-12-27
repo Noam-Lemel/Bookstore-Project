@@ -11,6 +11,8 @@
          <button (click)="handleRemove(item.bookID)">Remove</button>
     </div>
 }
+@if(currentUser?.discount){<div>SubTotal: {{subTotal}}</div>
+<div>Discount: {{currentUser?.discount}}%</div>}
 <div>Cart Total: {{cartTotal}}</div>
 <button type="button" (click)="handlepurchase()">purchase</button>
 
