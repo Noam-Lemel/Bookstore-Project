@@ -1,0 +1,40 @@
+<h2>Book Management</h2>
+<form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+     <div class="form-group">
+        <label for="title">book title:</label>
+        <input type="text" id="title" class="form-control" formControlName="title">
+        @if(!bookForm.get('title')?.valid&&bookForm.get('title')?.touched){
+            <div class="error-message">Please Enter the book's title</div>}
+        @if(titleTaken){ <div class="error-message">The Username is already taken</div>}
+    </div>
+    <div class="form-group">
+        <label for="author">Author:</label>
+        <input type="text" id="author" class="form-control" formControlName="author">
+        @if(!bookForm.get('author')?.valid&&bookForm.get('author')?.touched){
+            <div class="error-message">Please Enter the author's name</div>}
+    </div>
+    <div class="form-group">
+        <label for="price">Price:</label>
+        <input type="number" id="price" class="form-control" formControlName="price">
+        @if(!bookForm.get('price')?.valid&&bookForm.get('price')?.touched){
+            <div class="error-message">Please Enter the book's price</div>}
+    </div>
+    <div class="form-group">
+        <label for="imageUrl">Image's Url:</label>
+        <input type="text" id="imageUrl" class="form-control" formControlName="imageUrl">
+        @if(!bookForm.get('imageUrl')?.valid&&bookForm.get('imageUrl')?.touched){
+            <div class="error-message">Please Enter the Image's Url:</div>}
+    </div>
+    <button type="submit" [disabled]="!bookForm.valid">{{(editingId===null)?'Add':'Update'}}</button>
+</form>
+@for(book of books;track book.id){
+<div class="detailes-container">
+    <div>{{$index+1}}</div>
+    <div>{{book.title}}</div>
+    <div>{{book.author}}</div>
+    <div>{{book.price}}</div>
+    <img [src]="book.imageUrl" style="width:50px"/>
+    <button type="button" (click)="handleEdit(book)">Edit</button>
+    <button type="button" (click)="handleDelete(book)">Delete</button>
+</div>
+}

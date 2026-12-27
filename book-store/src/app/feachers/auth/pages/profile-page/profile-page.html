@@ -1,0 +1,38 @@
+<h3>Profile</h3>
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+        <label for="fullname">Full name:</label>
+        <input type="text" id="fullname" class="form-control" formControlName="fullname">
+        @if(!profileForm.get('fullname')?.valid&&profileForm.get('fullname')?.touched){
+            <div class="error-message">Please Enter your full name</div>}
+    </div>
+    <div class="form-group">
+        <label for="username">Username:</label>
+        <span>{{(authService.currentUser|async)?.username}}</span>
+    </div>
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="text" id="email" class="form-control" formControlName="email">
+        @if(!profileForm.get('email')?.valid&&profileForm.get('email')?.touched){
+            <div class="error-message">Please Enter your email</div>}
+    </div>
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" class="form-control" formControlName="password">
+        @if(!profileForm.get('password')?.valid&&profileForm.get('password')?.touched){
+            <div class="error-message">Please Enter your Password</div>}
+    </div>
+      <div class="form-group">
+        <label for="phonenumber">Phone number:</label>
+        <input type="text" id="phonenumber" class="form-control" formControlName="phonenumber">
+        @if(!profileForm.get('phonenumber')?.valid&&profileForm.get('phonenumber')?.touched){
+            <div class="error-message">Please Enter your phone number</div>}
+    </div>
+    <div class="form-group">
+        <label for="adress">Adress:</label>
+        <input type="text" id="adress" class="form-control" formControlName="adress">
+        @if(!profileForm.get('adress')?.valid&&profileForm.get('adress')?.touched){
+            <div class="error-message">Please Enter your adress</div>}
+    </div>
+     <button type="submit" [disabled]="!profileForm.valid">Update</button>
+</form>

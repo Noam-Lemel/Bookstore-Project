@@ -13,5 +13,7 @@
         @if(!loginForm.get('password')?.valid&&loginForm.get('password')?.touched){
             <div class="error-message">Please Enter your Password</div>}
     </div>
-    <button type="submit">login</button>
+     <button type="submit">login</button>
+     <a routerLink="/auth/signup">for signup</a>
+</form>
     @if(loginFailed){<div class="error-message">Incorrect Username or Password</div>}

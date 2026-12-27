@@ -1,0 +1,64 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { BookService } from '../../../book/services/book-service';
+import { Book } from '../../../book/models/book.model';
+import { Subscription } from 'rxjs';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../../../auth/services/auth-service';
+
+@Component({
+  selector: 'app-admin-books-page',
+  imports: [ReactiveFormsModule],
+  templateUrl: './admin-books-page.html',
+  styleUrl: './admin-books-page.scss',
+})
+export class AdminBooksPage implements OnInit,OnDestroy{
+  editingId:number|null=null;
+  books:Book[]=[];
+  booksSub=new Subscription();
+  bookForm!:FormGroup;
+  titleTaken=false;
+  constructor(private bookService:BookService,private fb:FormBuilder,private authService:AuthService){}
+  ngOnInit(): void {
+    this.bookForm=this.fb.group({
+      title:this.fb.control('',Validators.required),
+      author:this.fb.control('',Validators.required),
+      price:this.fb.control('',[Validators.required,Validators.min(1)]),
+      imageUrl:this.fb.control('',[Validators.required,Validators.pattern(/^https?:\/\/.+/)])
+    });
+    this.booksSub=this.bookService.books.subscribe(books=>
+      this.books=books);
+
+  }
+  ngOnDestroy(): void {
+    this.booksSub.unsubscribe();
+  }
+  handleEdit(book:Book){
+    this.editingId=book.id;
+    this.bookForm.patchValue(book);
+  }
+  handleDelete(book:Book){
+    this.bookService.deleteBook(book.id);
+    if(this.editingId===book.id){
+      this.editingId=null;
+      this.bookForm.reset();
+    }
+
+  }
+  onSubmit(){
+    this.titleTaken=false;
+    let book:Book={...this.bookForm.value};
+    if(this.editingId===null){
+      const newId=Math.max(...this.books.map(book=>book.id),0)+1;
+      book={...book,id:newId};
+      if(this.bookService.addBook(book)){
+        this.titleTaken=true;
+        return;
+      }
+    }else{
+      book={...book,id:this.editingId!};
+      this.bookService.updateBook(book);
+    }
+     this.editingId=null;
+    this.bookForm.reset();
+  }
+}

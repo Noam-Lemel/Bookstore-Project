@@ -9,6 +9,12 @@ export class CartService {
   private _cartList:BehaviorSubject<CartItem[]>=new BehaviorSubject<CartItem[]>([]);
   cartList=this._cartList.asObservable();
 
+  constructor(){
+    const cartListStorage=JSON.parse(sessionStorage.getItem('cartList')!);
+    if(cartListStorage) this._cartList.next(cartListStorage);
+    this._cartList.subscribe(list=>sessionStorage.setItem('cartList',JSON.stringify(list)));
+  }
+
   addItem(bookId:number){
     const items=this._cartList.getValue();
     const exists=items.some(item=>item.bookID===bookId);

@@ -1,10 +1,21 @@
 <div class="link-container">
+     @if(user?.role==='admin'){
+        <a routerLink="/admin/books">Books Management</a>
+        <a routerLink="/admin/users">Users Management</a>
+     }@else{
     <a routerLink="/books">All Books</a>
     <br/>
-    <a routerLink="/cart">To Cart</a>
+    <a routerLink="/cart">To Cart</a>}
 </div>
+<!-- <div class="text-container">
+    <a routerLink="/books">test store</a>
+    <a routerLink="/admin/books">test admin</a>
+</div> -->
 <div class="users-container">
     <div>Hello {{user?(user.username):'guest'}}!</div>
     @if(!user){ <a routerLink="/auth/login">login</a>}
-    @else{<button type="button" (click)="logout()">logout</button>}
+    @if(user){
+        @if(user.role==='admin'){<a routerLink="/admin/profile">Profile</a>}
+        @else{<a routerLink="/auth/profile">Profile</a>}
+        <button type="button" (click)="logout()">logout</button>}
 </div>

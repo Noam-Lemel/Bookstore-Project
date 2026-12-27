@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../feachers/auth/services/auth-service';
 import { User } from '../../../feachers/auth/models/user.model';
 import { Subscription } from 'rxjs';
@@ -13,7 +13,7 @@ import { Subscription } from 'rxjs';
 export class Header implements OnInit,OnDestroy{
   user:User|null=null;
   userSub=new Subscription();
-  constructor(private authService:AuthService){}
+  constructor(private authService:AuthService,private router:Router){}
   ngOnInit(): void {
     this.userSub=this.authService.currentUser.subscribe((currentUser)=>{
       this.user=currentUser;
@@ -24,5 +24,6 @@ export class Header implements OnInit,OnDestroy{
   }
    logout(){
     this.authService.logout();
+    this.router.navigate(['/books']);
   }
 }

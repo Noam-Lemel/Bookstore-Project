@@ -1,17 +1,26 @@
 import { Injectable } from '@angular/core';
-import { User } from '../models/user.model';
+import { User, UserDetails } from '../models/user.model';
 import { BehaviorSubject } from 'rxjs';
+import initialUsers from './users.json';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private _users:BehaviorSubject<User[]>=new BehaviorSubject<User[]>([
-    {id:1,username:'noamal',password:'1234',role:'costumer'}
-  ]);
+  private _users:BehaviorSubject<User[]>=new BehaviorSubject<User[]>(initialUsers as User[]);
   users=this._users.asObservable();
   private _currentUser:BehaviorSubject<User|null>=new BehaviorSubject<User|null>(null);
   currentUser=this._currentUser.asObservable();
+
+  constructor(){
+    const usersStorage=JSON.parse(sessionStorage.getItem('users')!);
+    if(usersStorage) this._users.next(usersStorage);
+    this._users.subscribe(users=>sessionStorage.setItem('users',JSON.stringify(users)));
+    
+    const currentUserStorage=JSON.parse(sessionStorage.getItem('currentUser')!);
+    if(currentUserStorage) this._currentUser.next(currentUserStorage);
+    this._currentUser.subscribe(user=>sessionStorage.setItem('currentUser',JSON.stringify(user)));
+  }
 
   login(username:string,password:string):boolean{
     const logUser=this._users.getValue().find(user=>
@@ -20,7 +29,28 @@ export class AuthService {
       this._currentUser.next(logUser);
     return logUser!==undefined;
   }
-  logout(){
+  logout():void{
     this._currentUser.next(null);
+  }
+  addUser(userDetails:UserDetails):boolean{
+    const usersValue:User[]=this._users.getValue();
+    if(usersValue.some(user=>user.username===userDetails.username)) return false;
+    const nextID:number=Math.max(...usersValue.map(u=>u.id),0)+1;
+    const newUser:User={...userDetails,id:nextID,role:'custumer',discount:0};
+    this._users.next([...usersValue,newUser]);
+    this._currentUser.next(newUser);
+    return true;
+  }
+  updateUser(userDetails:UserDetails):void{
+    const current=this._currentUser.getValue();
+    if(!current) return;
+    const updatedUser={...current,...userDetails};
+    const usersValue=this._users.getValue();
+    this._users.next(usersValue.map(user=>user.id===current.id?updatedUser:user));
+    this._currentUser.next(updatedUser);
+  }
+  deleteUser(id:number){
+    const usersValue:User[]=this._users.getValue();
+    this._users.next(usersValue.filter(user=>user.id!==id));
   }
 }
