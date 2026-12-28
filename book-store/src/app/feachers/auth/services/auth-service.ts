@@ -23,9 +23,9 @@ export class AuthService {
     this._currentUser.subscribe(user=>sessionStorage.setItem('currentUser',JSON.stringify(user)));
   }
 
-  login(username:string,password:string):boolean{
+  login(username:string,password:string,role:'admin'|'custumer'):boolean{
     const logUser=this._users.getValue().find(user=>
-      user.username===username && user.password===password);
+      user.username===username && user.password===password &&user.role===role);
     if(logUser)
       this._currentUser.next(logUser);
     return logUser!==undefined;

@@ -3,6 +3,7 @@ import { AsyncPipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth-service';
 import { Router } from '@angular/router';
+import { User } from '../../models/user.model';
 
 @Component({
   selector: 'app-profile-page',
@@ -12,6 +13,8 @@ import { Router } from '@angular/router';
 })
 export class ProfilePage implements OnInit{
   profileForm!:FormGroup;
+  isDeleteModalOpen=false;
+  currentUser:User|null=null;
 
   constructor(private fb:FormBuilder,public authService:AuthService, private router:Router){}
   ngOnInit(): void {
@@ -24,6 +27,7 @@ export class ProfilePage implements OnInit{
     });
     this.authService.currentUser.subscribe(user=>{
       if(user)this.profileForm.patchValue(user);
+      this.currentUser=user;
     })
   }
 
@@ -31,5 +35,12 @@ export class ProfilePage implements OnInit{
     const userDetails=this.profileForm.value;
     this.authService.updateUser(userDetails);
     this.router.navigate(['/books']);
+  }
+  handleDeleteButton(){
+    this.isDeleteModalOpen=true;
+  }
+  deleteUser(){
+    this.authService.deleteUser(this.currentUser!.id);
+    this.authService.logout();
   }
 }

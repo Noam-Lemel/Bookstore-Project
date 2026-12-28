@@ -1,4 +1,11 @@
 <h3>Profile</h3>
+
+@if(currentUser?.role==='custumer'){<button type="button" (click)="handleDeleteButton()">Delete User</button>}
+@if(isDeleteModalOpen){<div class="delete-modal">
+    <p>Are You Sure?</p>
+    <button type="button" (click)="isDeleteModalOpen=false">No</button>
+    <button type="button" (click)="deleteUser()">Yes</button>
+</div>}
 <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
         <label for="fullname">Full name:</label>
