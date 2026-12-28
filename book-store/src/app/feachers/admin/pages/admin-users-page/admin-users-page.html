@@ -1,4 +1,5 @@
 <h2>User Management</h2>
+@if(showSaved){<div class="success-message">Saved Successfully</div>}
 @for(user of users; track user.id){
     <div class="detailes-container">
         <div>{{$index+1}}</div>

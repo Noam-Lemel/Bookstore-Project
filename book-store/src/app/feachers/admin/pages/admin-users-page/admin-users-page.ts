@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { User } from '../../../auth/models/user.model';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../../auth/services/auth-service';
@@ -12,8 +12,9 @@ import { AuthService } from '../../../auth/services/auth-service';
 export class AdminUsersPage implements OnInit,OnDestroy{
   users:User[]=[];
   usersSub=new Subscription();
+  showSaved=false;
 
-  constructor(private authService:AuthService){}
+  constructor(private authService:AuthService, private cdr:ChangeDetectorRef){}
   ngOnInit(): void {
     this.usersSub=this.authService.users.subscribe(users=>{
       this.users=users.filter(user=>user.role!=='admin');
@@ -24,5 +25,10 @@ export class AdminUsersPage implements OnInit,OnDestroy{
   }
   saveDiscount(userId:number,discount:string){
     this.authService.saveUserDiscount(userId,Number(discount));
+    this.showSaved=true;
+     setTimeout(()=>{
+      this.showSaved=false;
+      this.cdr.markForCheck();
+      },2000);
   }
 }

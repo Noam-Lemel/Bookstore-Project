@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { BookService } from '../../../book/services/book-service';
 import { Book } from '../../../book/models/book.model';
 import { Subscription } from 'rxjs';
@@ -17,7 +17,11 @@ export class AdminBooksPage implements OnInit,OnDestroy{
   booksSub=new Subscription();
   bookForm!:FormGroup;
   titleTaken=false;
-  constructor(private bookService:BookService,private fb:FormBuilder,private authService:AuthService){}
+  isEditModalOpen=false;
+  showSaved=false;
+
+  constructor(private bookService:BookService,private fb:FormBuilder,private authService:AuthService,
+     private cdr:ChangeDetectorRef){}
   ngOnInit(): void {
     this.bookForm=this.fb.group({
       title:this.fb.control('',Validators.required),
@@ -33,6 +37,8 @@ export class AdminBooksPage implements OnInit,OnDestroy{
     this.booksSub.unsubscribe();
   }
   handleEdit(book:Book){
+    this.titleTaken=false;
+    this.isEditModalOpen=true;
     this.editingId=book.id;
     this.bookForm.patchValue(book);
   }
@@ -42,7 +48,12 @@ export class AdminBooksPage implements OnInit,OnDestroy{
       this.editingId=null;
       this.bookForm.reset();
     }
-
+  }
+  handleAdd(){
+    this.editingId=null;
+    this.titleTaken=false;
+     this.isEditModalOpen=true;
+    this.bookForm.reset();
   }
   onSubmit(){
     this.titleTaken=false;
@@ -50,7 +61,7 @@ export class AdminBooksPage implements OnInit,OnDestroy{
     if(this.editingId===null){
       const newId=Math.max(...this.books.map(book=>book.id),0)+1;
       book={...book,id:newId};
-      if(this.bookService.addBook(book)){
+      if(!this.bookService.addBook(book)){
         this.titleTaken=true;
         return;
       }
@@ -58,6 +69,12 @@ export class AdminBooksPage implements OnInit,OnDestroy{
       book={...book,id:this.editingId!};
       this.bookService.updateBook(book);
     }
+    this.isEditModalOpen=false;
+    this.showSaved=true;
+     setTimeout(()=>{
+      this.showSaved=false;
+      this.cdr.markForCheck();
+      },2000);
      this.editingId=null;
     this.bookForm.reset();
   }

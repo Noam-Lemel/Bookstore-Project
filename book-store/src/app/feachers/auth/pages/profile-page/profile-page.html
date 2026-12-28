@@ -6,7 +6,19 @@
     <button type="button" (click)="isDeleteModalOpen=false">No</button>
     <button type="button" (click)="deleteUser()">Yes</button>
 </div>}
-<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+<div class="detailes-container">
+    @if(showSaved){<div class="success-message">Saved Successfully</div>}
+    <div>Fullname: {{currentUser?.fullname}}</div>
+    <div>Username: {{currentUser?.username}}</div>
+    <div>Email: {{currentUser?.email}}</div>
+    <div>Phone Number: {{currentUser?.phonenumber}}</div>
+    <div>Adress: {{currentUser?.adress}}</div>
+    <button type="button" (click)="handleEditButton()">Edit</button>
+</div>
+
+
+@if(isEditModalOpen){<div class="modal-container">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
         <label for="fullname">Full name:</label>
         <input type="text" id="fullname" class="form-control" formControlName="fullname">
@@ -41,5 +53,7 @@
         @if(!profileForm.get('adress')?.valid&&profileForm.get('adress')?.touched){
             <div class="error-message">Please Enter your adress</div>}
     </div>
-     <button type="submit" [disabled]="!profileForm.valid">Update</button>
+     <button type="button" (click)="isEditModalOpen=false">Cancel</button>
+     <button type="submit" [disabled]="!profileForm.valid">Save</button>
 </form>
+</div>}
