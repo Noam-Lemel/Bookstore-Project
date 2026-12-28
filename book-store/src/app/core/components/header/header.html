@@ -2,18 +2,14 @@
      @if(user?.role==='admin'){
         <a routerLink="/admin/books">Books Management</a>
         <a routerLink="/admin/users">Users Management</a>
-     }@else{
+     }@else if(!router.url.startsWith('/admin')){
     <a routerLink="/books">All Books</a>
     <br/>
     <a routerLink="/cart">To Cart</a>}
 </div>
-<!-- <div class="text-container">
-    <a routerLink="/books">test store</a>
-    <a routerLink="/admin/books">test admin</a>
-</div> -->
 <div class="users-container">
     <div>Hello {{user?(user.username):'guest'}}!</div>
-    @if(!user){ <a routerLink="/auth/login">login</a>}
+    @if(!user&&!router.url.startsWith('/admin')){ <a routerLink="/auth/login">login</a>}
     @if(user){
         @if(user.role==='admin'){<a routerLink="/admin/profile">Profile</a>}
         @else{<a routerLink="/auth/profile">Profile</a>}

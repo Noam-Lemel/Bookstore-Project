@@ -9,6 +9,6 @@ export const adminGuard: CanActivateChildFn = (route, state) => {
 
   return authService.currentUser.pipe(take(1),map(user=>{
     if(user?.role==='admin') return true;
-    return router.createUrlTree(['/books']);
+    return router.createUrlTree(['/admin']);
   }));
 };

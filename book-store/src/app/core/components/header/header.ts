@@ -13,7 +13,7 @@ import { Subscription } from 'rxjs';
 export class Header implements OnInit,OnDestroy{
   user:User|null=null;
   userSub=new Subscription();
-  constructor(private authService:AuthService,private router:Router){}
+  constructor(private authService:AuthService,public router:Router){}
   ngOnInit(): void {
     this.userSub=this.authService.currentUser.subscribe((currentUser)=>{
       this.user=currentUser;

@@ -13,6 +13,7 @@ import { adminGuard } from './core/guards/admin-guard-guard';
 import { storeGuard } from './core/guards/store-guard';
 import { guestGuard } from './core/guards/guest-guard';
 import { profileGuard } from './core/guards/profile-guard';
+import { adminLoginGuard } from './core/guards/admin-login-guard';
 
 export const routes: Routes = [
     {path:'',redirectTo:'books',pathMatch:'full'},
@@ -25,10 +26,13 @@ export const routes: Routes = [
         {path:'signup',component:SignupPage,canActivate:[guestGuard]},
         {path:'profile',component:ProfilePage, canActivate:[profileGuard]}
     ]},
-    {path:'admin',canActivateChild:[adminGuard],children:[
-        {path:'books',component:AdminBooksPage},
-        {path:'users',component:AdminUsersPage},
-        {path:'profile',component:ProfilePage}
+    {path:'admin',children:[
+        {path:'',pathMatch:'full',canActivate:[adminLoginGuard] ,component:LoginPage},
+        {path:'',canActivateChild:[adminGuard],children:[
+            {path:'books',component:AdminBooksPage},
+            {path:'users',component:AdminUsersPage},
+            {path:'profile',component:ProfilePage}
+        ]}
     ]},
     {path:'**',component:NotFound}
 ];

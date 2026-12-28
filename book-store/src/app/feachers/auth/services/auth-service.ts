@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { User, UserDetails } from '../models/user.model';
 import { BehaviorSubject } from 'rxjs';
 import initialUsers from './users.json';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +13,7 @@ export class AuthService {
   private _currentUser:BehaviorSubject<User|null>=new BehaviorSubject<User|null>(null);
   currentUser=this._currentUser.asObservable();
 
-  constructor(){
+  constructor(private router:Router){
     const usersStorage=JSON.parse(sessionStorage.getItem('users')!);
     if(usersStorage) this._users.next(usersStorage);
     this._users.subscribe(users=>sessionStorage.setItem('users',JSON.stringify(users)));
@@ -30,7 +31,11 @@ export class AuthService {
     return logUser!==undefined;
   }
   logout():void{
+    const logUser=this._currentUser.getValue();
     this._currentUser.next(null);
+    if(logUser?.role==='admin')
+      this.router.navigate(['/admin']);
+    else this.router.navigate(['/auth/login']);
   }
   addUser(userDetails:UserDetails):boolean{
     const usersValue:User[]=this._users.getValue();
