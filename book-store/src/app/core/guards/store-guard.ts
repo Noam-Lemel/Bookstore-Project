@@ -4,13 +4,14 @@ import { inject } from '@angular/core';
 import { map, take } from 'rxjs';
 
 export const storeGuard: CanActivateFn = (route, state) => {
-  const authService=inject(AuthService);
-  const router=inject(Router);
+  const authService = inject(AuthService);
+  const router = inject(Router);
 
-  return authService.currentUser.pipe(take(1),
-  map(user=>{
-    if(user?.role==='admin')
-    return router.createUrlTree(['admin/books']);
-    return true;
-  }))
+  return authService.currentUser.pipe(
+    take(1),
+    map((user) => {
+      if (user?.role === 'admin') return router.createUrlTree(['admin/books']);
+      return true;
+    }),
+  );
 };

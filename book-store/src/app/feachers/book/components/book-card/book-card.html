@@ -1,7 +1,9 @@
- <div class="book-container" style="width: 100px;">
-    @if(book.imageUrl){<img class="book-img" [src]="book.imageUrl" [alt]="`image of ${book.title}`"/>}
-    <div>{{book.id}}</div>
-    <div>{{book.title}}</div>
-    <div>{{book.author}}</div>
-    <div>{{book.price}}$</div>
-  </div>
+<div class="book-container" style="width: 100px">
+  @if (book.imageUrl) {
+    <img class="book-img" [src]="book.imageUrl" [alt]="`image of ${book.title}`" />
+  }
+  <div>{{ book.id }}</div>
+  <div>{{ book.title }}</div>
+  <div>{{ book.author }}</div>
+  <div>{{ book.price }}$</div>
+</div>

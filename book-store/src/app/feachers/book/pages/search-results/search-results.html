@@ -1,7 +1,9 @@
-<h1>search results: {{searchText}}</h1>
-@for(book of pageBooks;track book.id){
-  <app-book-card  [book]="book" [routerLink]="['/book',book.id]"></app-book-card>
-}
+<h1>search results: {{ searchText }}</h1>
+<div class="books-container">
+  @for (book of pageBooks; track book.id) {
+    <app-book-card [book]="book" [routerLink]="['/book', book.id]"></app-book-card>
+  }
+</div>
 <div class="page-button-container">
   <button type="button" (click)="previousPage()">previous</button>
   <button type="button" (click)="nextPage()">next</button>

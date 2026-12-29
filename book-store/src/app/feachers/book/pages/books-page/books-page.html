@@ -1,11 +1,17 @@
 <form (ngSubmit)="onSearch()">
-  <input #searchBox type="text" placeholder="Search for a book by title or author" 
-  (input)="handleSearch(searchBox.value)"/>
+  <input
+    #searchBox
+    type="text"
+    placeholder="Search for a book by title or author"
+    (input)="handleSearch(searchBox.value)"
+  />
   <button type="submit">Search</button>
 </form>
-@for(book of pageBooks;track book.id){
-  <app-book-card  [book]="book" [routerLink]="['/book',book.id]"></app-book-card>
-}
+<div class="books-container">
+  @for (book of pageBooks; track book.id) {
+    <app-book-card [book]="book" [routerLink]="['/book', book.id]"></app-book-card>
+  }
+</div>
 <div class="page-button-container">
   <button type="button" (click)="previousPage()">previous</button>
   <button type="button" (click)="nextPage()">next</button>

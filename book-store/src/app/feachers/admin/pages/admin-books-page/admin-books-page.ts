@@ -11,71 +11,73 @@ import { AuthService } from '../../../auth/services/auth-service';
   templateUrl: './admin-books-page.html',
   styleUrl: './admin-books-page.scss',
 })
-export class AdminBooksPage implements OnInit,OnDestroy{
-  editingId:number|null=null;
-  books:Book[]=[];
-  booksSub=new Subscription();
-  bookForm!:FormGroup;
-  titleTaken=false;
-  isEditModalOpen=false;
-  showSaved=false;
+export class AdminBooksPage implements OnInit, OnDestroy {
+  editingId: number | null = null;
+  books: Book[] = [];
+  booksSub = new Subscription();
+  bookForm!: FormGroup;
+  titleTaken = false;
+  isEditModalOpen = false;
+  showSaved = false;
 
-  constructor(private bookService:BookService,private fb:FormBuilder,private authService:AuthService,
-     private cdr:ChangeDetectorRef){}
+  constructor(
+    private bookService: BookService,
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef,
+  ) {}
   ngOnInit(): void {
-    this.bookForm=this.fb.group({
-      title:this.fb.control('',Validators.required),
-      author:this.fb.control('',Validators.required),
-      price:this.fb.control('',[Validators.required,Validators.min(1)]),
-      imageUrl:this.fb.control('',[Validators.required,Validators.pattern(/^https?:\/\/.+/)])
+    this.bookForm = this.fb.group({
+      title: this.fb.control('', Validators.required),
+      author: this.fb.control('', Validators.required),
+      price: this.fb.control('', [Validators.required, Validators.min(1)]),
+      imageUrl: this.fb.control('', [Validators.required, Validators.pattern(/^https?:\/\/.+/)]),
     });
-    this.booksSub=this.bookService.books.subscribe(books=>
-      this.books=books);
-
+    this.booksSub = this.bookService.books.subscribe((books) => (this.books = books));
   }
   ngOnDestroy(): void {
     this.booksSub.unsubscribe();
   }
-  handleEdit(book:Book){
-    this.titleTaken=false;
-    this.isEditModalOpen=true;
-    this.editingId=book.id;
+  handleEdit(book: Book) {
+    this.titleTaken = false;
+    this.isEditModalOpen = true;
+    this.editingId = book.id;
     this.bookForm.patchValue(book);
   }
-  handleDelete(book:Book){
+  handleDelete(book: Book) {
     this.bookService.deleteBook(book.id);
-    if(this.editingId===book.id){
-      this.editingId=null;
+    if (this.editingId === book.id) {
+      this.editingId = null;
       this.bookForm.reset();
     }
   }
-  handleAdd(){
-    this.editingId=null;
-    this.titleTaken=false;
-     this.isEditModalOpen=true;
+  handleAdd() {
+    this.editingId = null;
+    this.titleTaken = false;
+    this.isEditModalOpen = true;
     this.bookForm.reset();
   }
-  onSubmit(){
-    this.titleTaken=false;
-    let book:Book={...this.bookForm.value};
-    if(this.editingId===null){
-      const newId=Math.max(...this.books.map(book=>book.id),0)+1;
-      book={...book,id:newId};
-      if(!this.bookService.addBook(book)){
-        this.titleTaken=true;
+  onSubmit() {
+    this.titleTaken = false;
+    let book: Book = { ...this.bookForm.value };
+    if (this.editingId === null) {
+      const newId = Math.max(...this.books.map((book) => book.id), 0) + 1;
+      book = { ...book, id: newId };
+      if (!this.bookService.addBook(book)) {
+        this.titleTaken = true;
         return;
       }
-    }else{
-      book={...book,id:this.editingId!};
+    } else {
+      book = { ...book, id: this.editingId! };
       this.bookService.updateBook(book);
     }
-    this.isEditModalOpen=false;
-    this.showSaved=true;
-     setTimeout(()=>{
-      this.showSaved=false;
+    this.isEditModalOpen = false;
+    this.showSaved = true;
+    setTimeout(() => {
+      this.showSaved = false;
       this.cdr.markForCheck();
-      },2000);
-     this.editingId=null;
+    }, 2000);
+    this.editingId = null;
     this.bookForm.reset();
   }
 }

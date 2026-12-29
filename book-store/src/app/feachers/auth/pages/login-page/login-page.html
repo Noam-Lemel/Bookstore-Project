@@ -1,19 +1,25 @@
 <h3>Login</h3>
 
 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-    <div class="form-group">
-        <label for="username">Username:</label>
-        <input type="text" id="username" class="form-control" formControlName="username">
-        @if(!loginForm.get('username')?.valid&&loginForm.get('username')?.touched){
-            <div class="error-message">Please Enter your Username</div>}
-    </div>
-    <div class="form-group">
-        <label for="password">Password:</label>
-        <input type="password" id="password" class="form-control" formControlName="password">
-        @if(!loginForm.get('password')?.valid&&loginForm.get('password')?.touched){
-            <div class="error-message">Please Enter your Password</div>}
-    </div>
-     <button type="submit">login</button>
-     @if(!isAdminPage){<a routerLink="/auth/signup">for signup</a>}
+  <div class="form-group">
+    <label for="username">Username:</label>
+    <input type="text" id="username" class="form-control" formControlName="username" />
+    @if (!loginForm.get('username')?.valid && loginForm.get('username')?.touched) {
+      <div class="error-message">Please Enter your Username</div>
+    }
+  </div>
+  <div class="form-group">
+    <label for="password">Password:</label>
+    <input type="password" id="password" class="form-control" formControlName="password" />
+    @if (!loginForm.get('password')?.valid && loginForm.get('password')?.touched) {
+      <div class="error-message">Please Enter your Password</div>
+    }
+  </div>
+  <button type="submit">login</button>
+  @if (!isAdminPage) {
+    <a routerLink="/auth/signup">for signup</a>
+  }
 </form>
-    @if(loginFailed){<div class="error-message">Incorrect Username or Password</div>}
+@if (loginFailed) {
+  <div class="error-message">Incorrect Username or Password</div>
+}

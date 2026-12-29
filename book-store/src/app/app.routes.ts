@@ -16,23 +16,33 @@ import { profileGuard } from './core/guards/profile-guard';
 import { adminLoginGuard } from './core/guards/admin-login-guard';
 
 export const routes: Routes = [
-    {path:'',redirectTo:'books',pathMatch:'full'},
-    {path:'books', component:BooksPage, canActivate:[storeGuard]},
-    {path:'book/:id',component:BookPage,canActivate:[storeGuard]},
-    {path:'search',component:SearchResults,canActivate:[storeGuard]},
-    {path:'cart',component:CartPage,canActivate:[storeGuard]},
-    {path:'auth',children:[
-        {path:'login',component:LoginPage,canActivate:[guestGuard]},
-        {path:'signup',component:SignupPage,canActivate:[guestGuard]},
-        {path:'profile',component:ProfilePage, canActivate:[profileGuard]}
-    ]},
-    {path:'admin',children:[
-        {path:'',pathMatch:'full',canActivate:[adminLoginGuard] ,component:LoginPage},
-        {path:'',canActivateChild:[adminGuard],children:[
-            {path:'books',component:AdminBooksPage},
-            {path:'users',component:AdminUsersPage},
-            {path:'profile',component:ProfilePage}
-        ]}
-    ]},
-    {path:'**',component:NotFound}
+  { path: '', redirectTo: 'books', pathMatch: 'full' },
+  { path: 'books', component: BooksPage, canActivate: [storeGuard] },
+  { path: 'book/:id', component: BookPage, canActivate: [storeGuard] },
+  { path: 'search', component: SearchResults, canActivate: [storeGuard] },
+  { path: 'cart', component: CartPage, canActivate: [storeGuard] },
+  {
+    path: 'auth',
+    children: [
+      { path: 'login', component: LoginPage, canActivate: [guestGuard] },
+      { path: 'signup', component: SignupPage, canActivate: [guestGuard] },
+      { path: 'profile', component: ProfilePage, canActivate: [profileGuard] },
+    ],
+  },
+  {
+    path: 'admin',
+    children: [
+      { path: '', pathMatch: 'full', canActivate: [adminLoginGuard], component: LoginPage },
+      {
+        path: '',
+        canActivateChild: [adminGuard],
+        children: [
+          { path: 'books', component: AdminBooksPage },
+          { path: 'users', component: AdminUsersPage },
+          { path: 'profile', component: ProfilePage },
+        ],
+      },
+    ],
+  },
+  { path: '**', component: NotFound },
 ];

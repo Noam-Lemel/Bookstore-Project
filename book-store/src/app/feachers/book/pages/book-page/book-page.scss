@@ -1,0 +1,12 @@
+:host {
+  display: grid;
+  gap: 24px;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 1fr;
+  padding: 1rem;
+}
+.link-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

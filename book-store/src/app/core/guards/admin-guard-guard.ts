@@ -4,11 +4,14 @@ import { AuthService } from '../../feachers/auth/services/auth-service';
 import { map, take } from 'rxjs';
 
 export const adminGuard: CanActivateChildFn = (route, state) => {
-  const authService=inject(AuthService);
-  const router=inject(Router);
+  const authService = inject(AuthService);
+  const router = inject(Router);
 
-  return authService.currentUser.pipe(take(1),map(user=>{
-    if(user?.role==='admin') return true;
-    return router.createUrlTree(['/admin']);
-  }));
+  return authService.currentUser.pipe(
+    take(1),
+    map((user) => {
+      if (user?.role === 'admin') return true;
+      return router.createUrlTree(['/admin']);
+    }),
+  );
 };
