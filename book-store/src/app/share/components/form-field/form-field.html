@@ -1,0 +1,5 @@
+<label>{{ label }}:</label>
+<input [type]="type" [formControl]="getControl()" class="form-control"/>
+@if (!getControl().valid && getControl().touched) {
+  <div class="error-message">{{errorMessage}}</div>
+}

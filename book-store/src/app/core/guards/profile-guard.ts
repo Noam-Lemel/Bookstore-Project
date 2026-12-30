@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthService } from '../../feachers/auth/services/auth-service';
+import { AuthService } from '../../features/auth/services/auth-service';
 import { map, take } from 'rxjs';
 
 export const profileGuard: CanActivateFn = (route, state) => {

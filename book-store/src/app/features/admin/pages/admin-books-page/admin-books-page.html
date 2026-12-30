@@ -1,0 +1,53 @@
+<h2>Book Management</h2>
+@if (isEditModalOpen) {
+  <div class="modal-container">
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <app-form-field
+          label="Title"
+          name="title"
+          [form]="bookForm"
+          errorMessage="Please Enter the book's title"
+        ></app-form-field>
+        @if (titleTaken) {
+          <div class="error-message">The Title is already taken</div>
+        }
+      </div>
+      <app-form-field
+        label="Author"
+        name="author"
+        [form]="bookForm"
+        errorMessage="Please Enter the author's name"
+      ></app-form-field>
+      <app-form-field
+        label="Price"
+        name="price"
+        type="number"
+        [form]="bookForm"
+        errorMessage="Please Enter the book's price"
+      ></app-form-field>
+      <app-form-field
+        label="Image's Url"
+        name="imageUrl"
+        [form]="bookForm"
+        errorMessage="Please Enter the Image's Url"
+      ></app-form-field>
+      <button type="button" (click)="isEditModalOpen = false">Cancel</button>
+      <button type="submit" [disabled]="!bookForm.valid">
+        {{ editingId === null ? 'Add' : 'Update' }}
+      </button>
+    </form>
+  </div>
+}
+<button type="button" (click)="handleAdd()">Add Book</button>
+@if (showSaved) {
+  <div class="success-message">Saved Successfully</div>
+}
+@for (book of books; track book.id) {
+  <app-book-row
+    [book]="book"
+    [index]="$index"
+    (edit)="handleEdit(book)"
+    (remove)="handleDelete(book)"
+  ></app-book-row>
+}

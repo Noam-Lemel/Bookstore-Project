@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateChildFn, Router } from '@angular/router';
-import { AuthService } from '../../feachers/auth/services/auth-service';
+import { AuthService } from '../../features/auth/services/auth-service';
 import { map, take } from 'rxjs';
 
 export const adminGuard: CanActivateChildFn = (route, state) => {

@@ -1,0 +1,8 @@
+<div>{{ item.title }} | item price: {{ item.price }}</div>
+<div class="quantity-controls">
+  <button type="button" (click)="onDecrease()">-</button>
+  <span>{{ item.quantity }}</span>
+  <button type="button" (click)="onAdd()">+</button>
+</div>
+<div>row total: {{ item.price * item.quantity }}</div>
+<button (click)="onRemove()">Remove</button>

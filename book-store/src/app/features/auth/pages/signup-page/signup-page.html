@@ -1,0 +1,60 @@
+<h3>Signup</h3>
+
+<form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+  <app-form-field
+      label="Full name"
+      name="fullname"
+      errorMessage="Please enter your full name"
+      [form]="signupForm"
+    ></app-form-field>
+  <div class="form-group">
+    <app-form-field
+      label="username"
+      name="username"
+      errorMessage="Please enter your username"
+      [form]="signupForm"
+    ></app-form-field>
+    @if (usernameTaken) {
+      <div class="error-message">The Username is already taken</div>
+    }
+  </div>
+  <app-form-field
+    label="Email"
+    name="email"
+    errorMessage="Please enter your email"
+    [form]="signupForm"
+  ></app-form-field>
+  <app-form-field
+    label="password"
+    name="password"
+    type="password"
+    errorMessage="Please Enter your Password"
+    [form]="signupForm"
+  ></app-form-field>
+  <div class="form-group">
+    <app-form-field
+      label="Repassword"
+      name="repassword"
+      type="password"
+      errorMessage="Please Enter your repassword"
+      [form]="signupForm"
+    ></app-form-field>
+    @if (signupForm.hasError('passwordsMismatch') && signupForm.get('repassword')?.touched) {
+      <div class="error-message">the passwords don't match</div>
+    }
+  </div>
+    <app-form-field
+    label="Phone number"
+    name="phonenumber"
+    type="tel"
+    errorMessage="Please enter your phone number"
+    [form]="signupForm"
+  ></app-form-field>
+  <app-form-field
+    label="Address"
+    name="address"
+    errorMessage="Please enter your address"
+    [form]="signupForm"
+  ></app-form-field>
+  <button type="submit" [disabled]="!signupForm.valid">Signup</button>
+</form>

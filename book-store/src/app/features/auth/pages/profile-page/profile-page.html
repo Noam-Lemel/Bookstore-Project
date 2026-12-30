@@ -1,0 +1,70 @@
+<h3>Profile</h3>
+
+@if (currentUser?.role === 'customer') {
+  <button type="button" class="button-red" (click)="handleDeleteButton()">Delete User</button>
+}
+@if (isDeleteModalOpen) {
+  <div class="modal-container">
+    <div class="modal-box">
+      <p>Are You Sure?</p>
+      <button type="button" (click)="isDeleteModalOpen = false">No</button>
+      <button type="button" class="button-red" (click)="deleteUser()">Yes</button>
+    </div>
+  </div>
+}
+<div class="detailes-container">
+  @if (showSaved) {
+    <div class="success-message">Saved Successfully</div>
+  }
+  <div>Fullname: {{ currentUser?.fullname }}</div>
+  <div>Username: {{ currentUser?.username }}</div>
+  <div>Email: {{ currentUser?.email }}</div>
+  <div>Phone Number: {{ currentUser?.phonenumber }}</div>
+  <div>Address: {{ currentUser?.address }}</div>
+  <button type="button" (click)="handleEditButton()">Edit</button>
+</div>
+
+@if (isEditModalOpen) {
+  <div class="modal-container">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      <app-form-field
+        label="Full name"
+        name="fullname"
+        errorMessage="Please enter your full name"
+        [form]="profileForm"
+      ></app-form-field>
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <span>{{ (authService.currentUser | async)?.username }}</span>
+      </div>
+      <app-form-field
+        label="Email"
+        name="email"
+        errorMessage="Please Enter your email"
+        [form]="profileForm"
+      ></app-form-field>
+      <app-form-field
+        label="Password"
+        name="password"
+        type="password"
+        errorMessage="Please Enter your password"
+        [form]="profileForm"
+      ></app-form-field>
+      <app-form-field
+        label="Phone number"
+        name="phonenumber"
+        type="tel"
+        errorMessage="Please Enter your phone number"
+        [form]="profileForm"
+      ></app-form-field>
+      <app-form-field
+        label="Address"
+        name="address"
+        errorMessage="Please Enter your address"
+        [form]="profileForm"
+      ></app-form-field>
+      <button type="button" (click)="isEditModalOpen = false">Cancel</button>
+      <button type="submit" [disabled]="!profileForm.valid">Save</button>
+    </form>
+  </div>
+}

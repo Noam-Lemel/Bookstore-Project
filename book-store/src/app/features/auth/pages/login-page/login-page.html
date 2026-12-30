@@ -1,0 +1,24 @@
+<h3>Login</h3>
+
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <app-form-field
+    label="username"
+    name="username"
+    errorMessage="Please enter your username"
+    [form]="loginForm"
+  ></app-form-field>
+  <app-form-field
+    label="password"
+    name="password"
+    type="password"
+    errorMessage="Please Enter your Password"
+    [form]="loginForm"
+  ></app-form-field>
+  <button type="submit">login</button>
+  @if (!isAdminPage) {
+    <a routerLink="/auth/signup">for signup</a>
+  }
+</form>
+@if (loginFailed) {
+  <div class="error-message">Incorrect Username or Password</div>
+}

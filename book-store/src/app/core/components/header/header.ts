@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../feachers/auth/services/auth-service';
-import { User } from '../../../feachers/auth/models/user.model';
+import { AuthService } from '../../../features/auth/services/auth-service';
+import { User } from '../../../features/auth/models/user.model';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -10,19 +10,22 @@ import { Subscription } from 'rxjs';
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
-export class Header implements OnInit,OnDestroy{
-  user:User|null=null;
-  userSub=new Subscription();
-  constructor(private authService:AuthService,public router:Router){}
+export class Header implements OnInit, OnDestroy {
+  user: User | null = null;
+  userSub = new Subscription();
+  constructor(
+    private authService: AuthService,
+    public router: Router,
+  ) {}
   ngOnInit(): void {
-    this.userSub=this.authService.currentUser.subscribe((currentUser)=>{
-      this.user=currentUser;
-    })
+    this.userSub = this.authService.currentUser.subscribe((currentUser) => {
+      this.user = currentUser;
+    });
+  }
+  logout() {
+    this.authService.logout();
   }
   ngOnDestroy(): void {
     this.userSub.unsubscribe();
-  }
-   logout(){
-    this.authService.logout();
   }
 }
