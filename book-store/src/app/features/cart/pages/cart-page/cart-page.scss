@@ -1,6 +1,13 @@
-.cart-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+:host{
+  display: block;
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+h1{
+  text-align: center;
+}
+.cart-summary{
+  margin-top: 1rem;
+  text-align: end;
 }

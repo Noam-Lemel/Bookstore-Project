@@ -1,11 +1,13 @@
 :host {
-  display: block;
   background: #2f5d8a;
   color: white;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-evenly;
-  height: 4rem;
+  min-height: 4rem;
+  padding: 0.5rem;
+  gap: 0.5rem;
 }
 a {
   color: white;
@@ -15,12 +17,20 @@ button {
 }
 .link-container,
 .users-container {
-  display: flex;
-  align-items: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ flex-wrap: wrap;
+ gap:12px;
 }
 .home-link {
   font-size: 2rem;
+  white-space: no-wrap;
+  @media (max-width:500px){
+    order: -1;
+    width: 100%;
+    text-align: center;
+    font-size: 1.6rem;
+  }
 }
+

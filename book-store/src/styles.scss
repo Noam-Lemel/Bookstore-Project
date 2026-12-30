@@ -57,11 +57,8 @@ button {
   margin: 8px 0;
 }
 .details-container {
-  background: #fff;
-  border-radius: 10px;
-  padding: 16px;
-  margin: 12px 0;
-  box-shadow: 0 2px 8px #0001;
+  padding: 1rem;
+  margin: 0.7rem 0;
 }
 .modal-container,
 .delete-modal {
@@ -81,6 +78,9 @@ button {
     max-width: 400px;
     max-height: 90vh;
     overflow-y: auto;
+    button + button {
+      margin: 0.5rem;
+    }
   }
 }
 .modal-box {
@@ -88,7 +88,11 @@ button {
   padding: 24px;
   border-radius: 12px;
   width: 100%;
-  max-width: 400px;
+  max-width: 20rem;
   max-height: 90vh;
   overflow-y: auto;
+  text-align: center;
+  button {
+    margin-left: 0.5rem;
+  }
 }

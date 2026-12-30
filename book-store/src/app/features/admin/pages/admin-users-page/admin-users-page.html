@@ -3,13 +3,15 @@
   <div class="success-message">Saved Successfully</div>
 }
 @for (user of users; track user.id) {
-  <div class="detailes-container">
-    <div>{{ $index + 1 }}</div>
-    <div>Full name:{{ user.fullname }}; Username:{{ user.username }};</div>
-    <label
-      >Discount:
-      <input #discountInput type="number" [value]="user.discount" />
-    </label>
-    <button type="button" (click)="saveDiscount(user.id, discountInput.value)">Save</button>
+  <div class="details-container">
+    <div>{{ $index + 1 }}. Full name: {{ user.fullname }}</div>
+    <div>Username: {{ user.username }}</div>
+    <div class="discount-row">
+      <label
+        >Discount:
+        <input #discountInput type="number" [value]="user.discount" />
+      </label>
+      <button type="button" (click)="saveDiscount(user.id, discountInput.value)">Save</button>
+    </div>
   </div>
 }
