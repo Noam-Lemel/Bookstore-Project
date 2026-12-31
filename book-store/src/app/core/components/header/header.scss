@@ -25,7 +25,7 @@ button {
 }
 .home-link {
   font-size: 2rem;
-  white-space: no-wrap;
+  white-space: nowrap;
   @media (max-width: 600px) {
     order: -1;
     width: 100%;

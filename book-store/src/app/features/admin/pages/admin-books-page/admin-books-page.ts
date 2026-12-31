@@ -3,7 +3,6 @@ import { BookService } from '../../../book/services/book-service';
 import { Book } from '../../../book/models/book.model';
 import { Subscription } from 'rxjs';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthService } from '../../../auth/services/auth-service';
 import { FormField } from '../../../../share/components/form-field/form-field';
 import { BookRow } from '../../components/book-row/book-row';
 
@@ -58,12 +57,16 @@ export class AdminBooksPage implements OnInit, OnDestroy {
     const id = this.editingId ?? Math.max(...this.books.map((book) => book.id), 0) + 1;
     const book: Book = { ...this.bookForm.value, id };
     if (this.editingId === null) {
-      if (!this.bookService.addBook(book)) {
-        this.titleTaken = true;
-        return;
-      }
+      if (!this.addBook(book)) return;
     } else this.bookService.updateBook(book);
     this.finishSubmit();
+  }
+  addBook(book: Book): boolean {
+    if (!this.bookService.addBook(book)) {
+      this.titleTaken = true;
+      return false;
+    }
+    return true;
   }
   finishSubmit() {
     this.isEditModalOpen = false;

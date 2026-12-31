@@ -4,7 +4,7 @@
     <div>{{ book.title }}</div>
     <div>{{ book.author }}</div>
     <div>{{ book.price }}</div>
-    <img [src]="book.imageUrl" style="width: 50px" />
+    <img [src]="book.imageUrl" />
     <button type="button" (click)="onEdit()">Edit</button>
     <button type="button" (click)="onRemove()">Delete</button>
   </div>
