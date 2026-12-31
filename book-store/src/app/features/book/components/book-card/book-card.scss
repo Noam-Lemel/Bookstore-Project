@@ -1,5 +1,18 @@
+.book-container {
+  width: 8rem;
+}
 .book-img {
-  width: 120px;
-  max-width: 100%;
-  height: auto;
+  width: 8rem;
+  height: 12rem;
+  object-fit: cover;
+}
+.book-title {
+  line-height: 1.5;
+  height: 3rem;
+  overflow: hidden;
+}
+.book-author {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

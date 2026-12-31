@@ -35,7 +35,7 @@
       ></app-form-field>
       <div class="form-group">
         <label for="username">Username:</label>
-        <span>{{ (authService.currentUser | async)?.username }}</span>
+        <span>{{ currentUser?.username }}</span>
       </div>
       <app-form-field
         label="Email"

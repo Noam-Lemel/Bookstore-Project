@@ -1,6 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { AuthService } from '../../services/auth-service';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { FormField } from '../../../../share/components/form-field/form-field';
 
@@ -11,14 +17,13 @@ import { FormField } from '../../../../share/components/form-field/form-field';
   styleUrl: './login-page.scss',
 })
 export class LoginPage implements OnInit {
-  loginForm!: FormGroup;
+  private authService = inject(AuthService);
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+
+  loginForm: FormGroup = new FormGroup({});
   loginFailed = false;
   isAdminPage = false;
-  constructor(
-    private authService: AuthService,
-    private fb: FormBuilder,
-    private router: Router,
-  ) {}
   ngOnInit(): void {
     this.loginForm = this.fb.group({
       username: this.fb.control('', Validators.required),

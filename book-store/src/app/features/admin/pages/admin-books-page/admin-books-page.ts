@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { BookService } from '../../../book/services/book-service';
 import { Book } from '../../../book/models/book.model';
 import { Subscription } from 'rxjs';
@@ -14,20 +14,17 @@ import { BookRow } from '../../components/book-row/book-row';
   styleUrl: './admin-books-page.scss',
 })
 export class AdminBooksPage implements OnInit, OnDestroy {
+  private bookService = inject(BookService);
+  private fb = inject(FormBuilder);
+  private cdr = inject(ChangeDetectorRef);
+
   editingId: number | null = null;
   books: Book[] = [];
   booksSub = new Subscription();
-  bookForm!: FormGroup;
+  bookForm: FormGroup = new FormGroup({});
   titleTaken = false;
   isEditModalOpen = false;
   showSaved = false;
-
-  constructor(
-    private bookService: BookService,
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private cdr: ChangeDetectorRef,
-  ) {}
   ngOnInit(): void {
     this.bookForm = this.fb.group({
       title: this.fb.control('', Validators.required),

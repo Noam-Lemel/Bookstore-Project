@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Book } from '../../models/book.model';
 import { BookService } from '../../services/book-service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -12,17 +12,15 @@ import { CartService } from '../../../cart/services/cart-service';
   styleUrl: './book-page.scss',
 })
 export class BookPage implements OnInit, OnDestroy {
+  private bookService = inject(BookService);
+  private route = inject(ActivatedRoute);
+  private cartService = inject(CartService);
+
   private books: Book[] = [];
   book: Book | undefined = undefined;
   private bookIndex: number | null = null;
   routeSub = new Subscription();
   serviceSub = new Subscription();
-
-  constructor(
-    private bookService: BookService,
-    private route: ActivatedRoute,
-    private cartService: CartService,
-  ) {}
   ngOnInit(): void {
     this.routeSub = this.route.paramMap.subscribe((params) => {
       let idString: string = '';

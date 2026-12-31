@@ -2,15 +2,15 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../../features/auth/services/auth-service';
 import { map, take } from 'rxjs';
+import { GuardService } from '../services/guard-service';
 
 export const adminLoginGuard: CanActivateFn = (route, state) => {
-  const authService = inject(AuthService);
-  const router = inject(Router);
+  const { authService, router } = inject(GuardService);
 
-  return authService.currentUser.pipe(
+  return authService.currentAdmin.pipe(
     take(1),
     map((user) => {
-      if (user?.role === 'admin') return router.createUrlTree(['/admin/books']);
+      if (user) return router.createUrlTree(['/admin/books']);
       return true;
     }),
   );

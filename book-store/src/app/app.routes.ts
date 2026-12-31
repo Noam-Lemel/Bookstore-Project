@@ -10,17 +10,16 @@ import { ProfilePage } from './features/auth/pages/profile-page/profile-page';
 import { AdminBooksPage } from './features/admin/pages/admin-books-page/admin-books-page';
 import { AdminUsersPage } from './features/admin/pages/admin-users-page/admin-users-page';
 import { adminGuard } from './core/guards/admin-guard-guard';
-import { storeGuard } from './core/guards/store-guard';
 import { guestGuard } from './core/guards/guest-guard';
 import { profileGuard } from './core/guards/profile-guard';
 import { adminLoginGuard } from './core/guards/admin-login-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'books', pathMatch: 'full' },
-  { path: 'books', component: BooksPage, canActivate: [storeGuard] },
-  { path: 'book/:id', component: BookPage, canActivate: [storeGuard] },
-  { path: 'search', component: SearchResults, canActivate: [storeGuard] },
-  { path: 'cart', component: CartPage, canActivate: [storeGuard] },
+  { path: 'books', component: BooksPage },
+  { path: 'book/:id', component: BookPage },
+  { path: 'search', component: SearchResults },
+  { path: 'cart', component: CartPage },
   {
     path: 'auth',
     children: [

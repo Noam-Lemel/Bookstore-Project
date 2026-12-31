@@ -8,7 +8,7 @@ import { CartItem, CurrentItem } from '../../models/cart-item.model';
   styleUrl: './item-row.scss',
 })
 export class ItemRow {
-  @Input() item!: CurrentItem;
+  @Input() item: CurrentItem | null = null;
   @Output() add = new EventEmitter<void>();
   @Output() decrease = new EventEmitter<void>();
   @Output() remove = new EventEmitter<void>();

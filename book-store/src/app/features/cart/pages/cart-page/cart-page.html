@@ -1,20 +1,27 @@
 <h1>Cart List</h1>
 @for (item of cartList; track $index) {
-  <app-item-row [item]="item" (remove)="handleRemove(item.bookID)" (decrease)="removeQuantity(item.bookID)" (add)="addquantity(item.bookID)"></app-item-row>
+  <app-item-row
+    [item]="item"
+    (remove)="handleRemove(item.bookID)"
+    (decrease)="removeQuantity(item.bookID)"
+    (add)="addquantity(item.bookID)"
+  ></app-item-row>
 }
 <div class="cart-summary">
-@if (currentUser?.discount) {
-  <div>SubTotal: {{ subTotal }}</div>
-  <div>Discount: {{ currentUser?.discount }}%</div>
-}
-<div>Cart Total: {{ cartTotal }}</div>
-<button type="button" (click)="handlepurchase()">purchase</button>
+  @if (currentUser?.discount) {
+    <div>SubTotal: {{ subTotal }}</div>
+    <div>Discount: {{ currentUser?.discount }}%</div>
+  }
+  <div>Cart Total: {{ cartTotal }}</div>
+  <button type="button" (click)="handlepurchase()">purchase</button>
 </div>
 
 @if (purchaseCompleted) {
-  <div class="purchase-completed-modal">
-    <p>the purchase completed!</p>
-    <p>thank you for shopping with us</p>
-    <button type="button" (click)="closeModal()">close</button>
+  <div class="modal-container">
+    <div class="modal-box">
+      <p>the purchase completed!</p>
+      <p>thank you for shopping with us</p>
+      <button type="button" (click)="closeModal()">close</button>
+    </div>
   </div>
 }

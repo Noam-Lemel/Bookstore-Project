@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Book } from '../../models/book.model';
 import { BookCard } from '../../components/book-card/book-card';
@@ -13,21 +13,21 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './books-page.scss',
 })
 export class BooksPage implements OnInit, OnDestroy {
+  private bookService = inject(BookService);
+  private router = inject(Router);
+
   query: string = '';
   page: number = 1;
   pageSize: number = 5;
+  totalPages: number = 0;
   books: Book[] = [];
   filteredBooks: Book[] = [];
   pageBooks: Book[] = [];
   booksSub = new Subscription();
-
-  constructor(
-    private bookService: BookService,
-    private router: Router,
-  ) {}
   ngOnInit(): void {
     this.booksSub = this.bookService.books.subscribe((books: Book[]) => {
       this.books = books;
+      this.preloadImages(books);
       this.filteredBooks = books;
       this.updatePage();
     });
@@ -42,11 +42,17 @@ export class BooksPage implements OnInit, OnDestroy {
     this.page = 1;
     this.updatePage();
   }
+  preloadImages(books: Book[]) {
+    for (const book of books) {
+      if (book.imageUrl) new Image().src = book.imageUrl;
+    }
+  }
   onSearch(): void {
     this.router.navigate(['/search'], { queryParams: { q: this.query } });
   }
   updatePage(): void {
     const start = (this.page - 1) * this.pageSize;
+    this.totalPages = Math.ceil(this.filteredBooks.length / this.pageSize);
     this.pageBooks = this.filteredBooks.slice(start, start + this.pageSize);
   }
   nextPage(): void {

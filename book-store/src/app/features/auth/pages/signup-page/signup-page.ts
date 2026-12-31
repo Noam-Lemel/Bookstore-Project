@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {
   ReactiveFormsModule,
   FormGroup,
@@ -17,14 +17,12 @@ import { FormField } from '../../../../share/components/form-field/form-field';
   styleUrl: './signup-page.scss',
 })
 export class SignupPage implements OnInit {
-  signupForm!: FormGroup;
-  usernameTaken = false;
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private router: Router,
-  ) {}
+  signupForm: FormGroup = new FormGroup({});
+  usernameTaken = false;
   ngOnInit(): void {
     this.signupForm = this.fb.group(
       {

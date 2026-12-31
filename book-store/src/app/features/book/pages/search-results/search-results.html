@@ -3,8 +3,11 @@
   @for (book of pageBooks; track book.id) {
     <app-book-card [book]="book" [routerLink]="['/book', book.id]"></app-book-card>
   }
+  @if (filteredBooks.length === 0) {
+    <p class="no-results">No books found</p>
+  }
 </div>
 <div class="page-button-container">
-  <button type="button" (click)="previousPage()">previous</button>
-  <button type="button" (click)="nextPage()">next</button>
+  <button type="button" (click)="previousPage()" [disabled]="page === 1">previous</button>
+  <button type="button" (click)="nextPage()" [disabled]="page >= totalPages">next</button>
 </div>

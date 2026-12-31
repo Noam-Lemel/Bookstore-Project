@@ -3,7 +3,7 @@
   grid-template-rows: 1fr auto 0.5fr;
   margin: 1rem auto;
   gap: 1rem;
-  max-width: 70vw;
+  max-width: 85vw;
 }
 form,
 .page-button-container {
@@ -14,10 +14,10 @@ form,
 }
 .books-container {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-    justify-items: center;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  justify-items: center;
+  .no-results {
+    grid-column: 1/-1;
     text-align: center;
   }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { User } from '../../../auth/models/user.model';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../../auth/services/auth-service';
@@ -10,14 +10,12 @@ import { AuthService } from '../../../auth/services/auth-service';
   styleUrl: './admin-users-page.scss',
 })
 export class AdminUsersPage implements OnInit, OnDestroy {
+  private authService = inject(AuthService);
+  private cdr = inject(ChangeDetectorRef);
+
   users: User[] = [];
   usersSub = new Subscription();
   showSaved = false;
-
-  constructor(
-    private authService: AuthService,
-    private cdr: ChangeDetectorRef,
-  ) {}
   ngOnInit(): void {
     this.usersSub = this.authService.users.subscribe((users) => {
       this.users = users.filter((user) => user.role !== 'admin');

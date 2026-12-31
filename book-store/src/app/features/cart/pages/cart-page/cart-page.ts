@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CartItem, CurrentItem } from '../../models/cart-item.model';
 import { CartService } from '../../services/cart-service';
 import { Subscription } from 'rxjs';
@@ -14,6 +14,10 @@ import { ItemRow } from '../../components/item-row/item-row';
   styleUrl: './cart-page.scss',
 })
 export class CartPage implements OnInit, OnDestroy {
+  private cartSertvice = inject(CartService);
+  private bookService = inject(BookService);
+  private authService = inject(AuthService);
+
   cartList: CurrentItem[] = [];
   cartSub = new Subscription();
   currentUser: User | null = null;
@@ -21,12 +25,6 @@ export class CartPage implements OnInit, OnDestroy {
   subTotal: number = 0;
   cartTotal: number = 0;
   purchaseCompleted: boolean = false;
-
-  constructor(
-    private cartSertvice: CartService,
-    private bookService: BookService,
-    private authService: AuthService,
-  ) {}
   ngOnInit(): void {
     this.cartSub = this.cartSertvice.cartList.subscribe((cartList) => {
       this.cartList = cartList.map((item) => {

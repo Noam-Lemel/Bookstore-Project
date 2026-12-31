@@ -2,10 +2,10 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../../features/auth/services/auth-service';
 import { map, take } from 'rxjs';
+import { GuardService } from '../services/guard-service';
 
 export const guestGuard: CanActivateFn = (route, state) => {
-  const authService = inject(AuthService);
-  const router = inject(Router);
+  const { authService, router } = inject(GuardService);
 
   return authService.currentUser.pipe(
     take(1),

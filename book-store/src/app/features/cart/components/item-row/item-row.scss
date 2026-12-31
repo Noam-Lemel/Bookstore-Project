@@ -1,16 +1,42 @@
-:host{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid #ddd;
-    >div:first-child{
-        flex: 1 1 15rem;
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #ddd;
+  > div:first-child {
+    flex: 1 1 15rem;
+  }
+  @media (max-width: 680px) {
+    justify-content: center;
+    > div:first-child {
+      text-align: center;
+      flex-basis: 100%;
     }
+  }
 }
-.quantity-controls{
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  button {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+  }
+  span {
+    min-width: 3rem;
+    text-align: center;
+  }
+}
+.row-total {
+  min-width: 8rem;
+  @media (max-width: 680px) {
+    min-width: 0;
+    text-align: center;
+  }
 }

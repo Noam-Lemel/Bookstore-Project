@@ -8,16 +8,15 @@ import { Book } from '../../../book/models/book.model';
   styleUrl: './book-row.scss',
 })
 export class BookRow {
-  @Input() book!:Book;
-  @Input() index!:number;
-  @Output()edit=new EventEmitter<Book>();
-   @Output()remove=new EventEmitter<Book>();
+  @Input() book: Book | null = null;
+  @Input() index: number = 0;
+  @Output() edit = new EventEmitter<Book>();
+  @Output() remove = new EventEmitter<Book>();
 
-   onEdit(){
-    this.edit.emit(this.book);
-   }
-    onRemove(){
-    this.remove.emit(this.book);
-   }
-
+  onEdit() {
+    this.edit.emit(this.book!);
+  }
+  onRemove() {
+    this.remove.emit(this.book!);
+  }
 }

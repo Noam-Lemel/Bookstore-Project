@@ -8,5 +8,5 @@ import { Book } from '../../models/book.model';
   styleUrl: './book-card.scss',
 })
 export class BookCard {
-  @Input() book!: Book;
+  @Input() book: Book | null = null;
 }

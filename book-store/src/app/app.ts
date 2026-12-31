@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {Book} from './features/book/models/book.model';
+import { Book } from './features/book/models/book.model';
 import { BookCard } from './features/book/components/book-card/book-card';
 import { BooksPage } from './features/book/pages/books-page/books-page';
 import { Header } from './core/components/header/header';
@@ -9,6 +9,6 @@ import { Header } from './core/components/header/header';
   selector: 'app-root',
   imports: [RouterOutlet, Header],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {}

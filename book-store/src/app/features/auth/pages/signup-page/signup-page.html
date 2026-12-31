@@ -2,11 +2,11 @@
 
 <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
   <app-form-field
-      label="Full name"
-      name="fullname"
-      errorMessage="Please enter your full name"
-      [form]="signupForm"
-    ></app-form-field>
+    label="Full name"
+    name="fullname"
+    errorMessage="Please enter your full name"
+    [form]="signupForm"
+  ></app-form-field>
   <div class="form-group">
     <app-form-field
       label="username"
@@ -43,7 +43,7 @@
       <div class="error-message">the passwords don't match</div>
     }
   </div>
-    <app-form-field
+  <app-form-field
     label="Phone number"
     name="phonenumber"
     type="tel"

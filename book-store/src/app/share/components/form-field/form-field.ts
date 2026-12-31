@@ -8,13 +8,13 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
   styleUrl: './form-field.scss',
 })
 export class FormField {
-  @Input() form!:FormGroup;
-  @Input()name:string='';
-  @Input() type:string='text';
-  @Input() label!:string;
-  @Input() errorMessage!:string;
+  @Input() form: FormGroup = new FormGroup({});
+  @Input() name: string = '';
+  @Input() type: string = 'text';
+  @Input() label: string = '';
+  @Input() errorMessage: string = '';
 
-    getControl(){
+  getControl() {
     return this.form.get(this.name) as FormControl;
   }
 }

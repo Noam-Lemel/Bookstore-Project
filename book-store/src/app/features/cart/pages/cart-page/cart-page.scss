@@ -1,13 +1,16 @@
-:host{
+:host {
   display: block;
-  max-width: 40rem;
+  max-width: 45rem;
   margin: 2rem auto;
   padding: 1rem;
 }
-h1{
+h1 {
   text-align: center;
 }
-.cart-summary{
+.cart-summary {
   margin-top: 1rem;
   text-align: end;
+  @media (max-width: 680px) {
+    text-align: center;
+  }
 }
