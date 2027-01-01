@@ -23,7 +23,6 @@ export class BooksPage implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.booksSub = this.bookService.books.subscribe((books: Book[]) => {
       this.books = books;
-      this.preloadImages(books);
       this.filteredBooks = books;
     });
   }
@@ -34,11 +33,6 @@ export class BooksPage implements OnInit, OnDestroy {
         book.title.toLowerCase().includes(this.query) ||
         book.author.toLowerCase().includes(this.query),
     );
-  }
-  preloadImages(books: Book[]) {
-    for (const book of books) {
-      if (book.imageUrl) new Image().src = book.imageUrl;
-    }
   }
   onSearch(): void {
     this.router.navigate(['/search'], { queryParams: { q: this.query } });

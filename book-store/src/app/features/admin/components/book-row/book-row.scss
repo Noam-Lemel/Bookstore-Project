@@ -1,6 +1,6 @@
 :host {
   display: block;
-  .detailes-container {
+  .details-container {
     display: grid;
     grid-template-columns: 2rem 1fr 1fr 3rem 4rem auto auto;
     align-items: center;
@@ -18,7 +18,7 @@ img {
   width: 3rem;
 }
 @media (max-width: 500px) {
-  :host .detailes-container {
+  :host .details-container {
     grid-template-columns: auto 1fr 1fr auto;
     padding: 0.7rem;
     border-bottom: 1px solid #ddd;

@@ -14,7 +14,7 @@ import { ItemRow } from '../../components/item-row/item-row';
   styleUrl: './cart-page.scss',
 })
 export class CartPage implements OnInit, OnDestroy {
-  private cartSertvice = inject(CartService);
+  private cartService = inject(CartService);
   private bookService = inject(BookService);
   private authService = inject(AuthService);
 
@@ -26,7 +26,7 @@ export class CartPage implements OnInit, OnDestroy {
   cartTotal: number = 0;
   purchaseCompleted: boolean = false;
   ngOnInit(): void {
-    this.cartSub = this.cartSertvice.cartList.subscribe((cartList) => {
+    this.cartSub = this.cartService.cartList.subscribe((cartList) => {
       this.cartList = cartList.map((item) => {
         const book = this.bookService.getBookByID(item.bookID);
         return {
@@ -52,17 +52,17 @@ export class CartPage implements OnInit, OnDestroy {
     return sum;
   }
   handleRemove(id: number) {
-    this.cartSertvice.removeItem(id);
+    this.cartService.removeItem(id);
   }
   addquantity(id: number) {
-    this.cartSertvice.addItem(id);
+    this.cartService.addItem(id);
   }
   removeQuantity(id: number) {
-    this.cartSertvice.removeQuantity(id);
+    this.cartService.removeQuantity(id);
   }
   handlepurchase() {
     if (this.cartList.length === 0) return;
-    this.cartSertvice.clearCart();
+    this.cartService.clearCart();
     this.purchaseCompleted = true;
   }
   closeModal() {

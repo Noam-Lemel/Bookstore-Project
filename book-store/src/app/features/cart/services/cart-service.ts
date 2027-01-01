@@ -32,10 +32,7 @@ export class CartService {
   }
   removeItem(bookId: number) {
     const items = this._cartList.getValue();
-    let updateItems: CartItem[] = items.filter((item) => {
-      if (item.bookID !== bookId) return item;
-      return;
-    });
+    let updateItems: CartItem[] = items.filter((item) => item.bookID !== bookId);
     this._cartList.next(updateItems);
   }
   removeQuantity(bookID: number) {

@@ -28,7 +28,6 @@ export class SearchResults implements OnInit, OnDestroy {
     this.booksSub = this.service.books.subscribe((books) => {
       this.books = books;
       this.updateFilteredBooks();
-      this.preloadImages(this.filteredBooks);
     });
   }
   updateFilteredBooks() {
@@ -39,11 +38,6 @@ export class SearchResults implements OnInit, OnDestroy {
           book.title.toLowerCase().includes(query) || book.author.toLowerCase().includes(query),
       );
     } else this.filteredBooks = [...this.books];
-  }
-  preloadImages(books: Book[]) {
-    for (const book of books) {
-      if (book.imageUrl) new Image().src = book.imageUrl;
-    }
   }
   ngOnDestroy(): void {
     this.booksSub.unsubscribe();

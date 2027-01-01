@@ -19,11 +19,17 @@ export class BooksList implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     this.page = 1;
     this.updatePage();
+    this.preloadImages(this.books);
   }
   updatePage(): void {
     const start = (this.page - 1) * this.pageSize;
     this.totalPages = Math.ceil(this.books.length / this.pageSize);
     this.pageBooks = this.books.slice(start, start + this.pageSize);
+  }
+  preloadImages(books: Book[]) {
+    for (const book of books) {
+      if (book.imageUrl) new Image().src = book.imageUrl;
+    }
   }
   nextPage(): void {
     if (this.page * this.pageSize >= this.books.length) return;
