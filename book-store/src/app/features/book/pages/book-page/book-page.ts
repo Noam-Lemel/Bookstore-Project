@@ -4,10 +4,11 @@ import { BookService } from '../../services/book-service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { CartService } from '../../../cart/services/cart-service';
+import { NotFound } from '../../../../core/pages/not-found/not-found';
 
 @Component({
   selector: 'app-book-page',
-  imports: [RouterLink],
+  imports: [RouterLink, NotFound],
   templateUrl: './book-page.html',
   styleUrl: './book-page.scss',
 })
@@ -43,7 +44,6 @@ export class BookPage implements OnInit, OnDestroy {
   }
   handleAddToCart() {
     this.cartService.addItem(this.book?.id!);
-    console.log(this.cartService.cartList);
   }
   ngOnDestroy(): void {
     this.routeSub.unsubscribe();

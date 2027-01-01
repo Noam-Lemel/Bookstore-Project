@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CartItem, CurrentItem } from '../../models/cart-item.model';
+import { CurrentItem } from '../../models/cart-item.model';
 
 @Component({
   selector: 'app-item-row',

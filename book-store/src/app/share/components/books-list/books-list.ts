@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { BookCard } from '../../../features/book/components/book-card/book-card';
 import { Book } from '../../../features/book/models/book.model';
 import { RouterLink } from '@angular/router';

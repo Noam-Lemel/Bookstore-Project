@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { CartItem, CurrentItem } from '../../models/cart-item.model';
+import { CurrentItem } from '../../models/cart-item.model';
 import { CartService } from '../../services/cart-service';
 import { Subscription } from 'rxjs';
 import { BookService } from '../../../book/services/book-service';

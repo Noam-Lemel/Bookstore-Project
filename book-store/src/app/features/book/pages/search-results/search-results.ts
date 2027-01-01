@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Book } from '../../models/book.model';
-import { BookCard } from '../../components/book-card/book-card';
 import { BookService } from '../../services/book-service';
 import { Subscription } from 'rxjs';
 import { BooksList } from '../../../../share/components/books-list/books-list';

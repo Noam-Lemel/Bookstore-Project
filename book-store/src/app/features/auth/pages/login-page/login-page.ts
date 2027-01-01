@@ -1,12 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { AuthService } from '../../services/auth-service';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { FormField } from '../../../../share/components/form-field/form-field';
 
